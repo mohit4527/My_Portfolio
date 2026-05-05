@@ -1,14 +1,15 @@
 const fs = require('fs');
 const path = require('path');
 
+const sourceDir = path.resolve(__dirname, 'frontend');
+const outputDir = path.resolve(__dirname, 'public');
+
 // Copy frontend to public directory
 function copyDir(src, dest) {
-  // Create destination directory
   if (!fs.existsSync(dest)) {
     fs.mkdirSync(dest, { recursive: true });
   }
 
-  // Read source directory
   const files = fs.readdirSync(src);
 
   files.forEach(file => {
@@ -24,9 +25,8 @@ function copyDir(src, dest) {
   });
 }
 
-// Run the copy
 try {
-  copyDir('./frontend', './public');
+  copyDir(sourceDir, outputDir);
   console.log('✅ Frontend files copied to public directory');
 } catch (error) {
   console.error('❌ Build failed:', error);
