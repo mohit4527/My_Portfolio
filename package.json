@@ -1,0 +1,17 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Mohit Kumar Flutter Developer Portfolio",
+  "main": "index.js",
+  "scripts": {
+    "start": "echo 'Portfolio frontend deployed'",
+    "build": "mkdir -p dist && cp -r frontend/* dist/"
+  },
+  "keywords": [
+    "portfolio",
+    "flutter",
+    "developer"
+  ],
+  "author": "Mohit Kumar",
+  "license": "ISC"
+}
