@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "echo 'Portfolio frontend deployed'",
-    "build": "mkdir -p dist && cp -r frontend/* dist/"
+    "build": "node build.js"
   },
   "keywords": [
     "portfolio",
