@@ -3,7 +3,7 @@
 class ContactForm {
   constructor() {
     this.form = document.getElementById('contactForm');
-    this.apiUrl = 'http://localhost:5000/api/contact';
+    this.apiUrl = 'https://myportfolio-production-bfed.up.railway.app/api/contact';
     this.init();
   }
 
