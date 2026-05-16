@@ -4,21 +4,26 @@
 const cursor = document.getElementById('cursor');
 const cursorFollower = document.getElementById('cursorFollower');
 
+let mouseX = 0, mouseY = 0;
+let followerX = 0, followerY = 0;
+
 document.addEventListener('mousemove', (e) => {
-  const { clientX, clientY } = e;
-
-  // Main cursor
-  cursor.style.left = clientX - 7.5 + 'px';
-  cursor.style.top = clientY - 7.5 + 'px';
-
-  // Follower with delay
-  setTimeout(() => {
-    cursorFollower.style.left = clientX - 15 + 'px';
-    cursorFollower.style.top = clientY - 15 + 'px';
-  }, 100);
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
 });
 
-// Hide cursor on mouse leave
+// Smooth follower with RAF
+function animateFollower() {
+  followerX += (mouseX - followerX) * 0.12;
+  followerY += (mouseY - followerY) * 0.12;
+  cursorFollower.style.left = followerX + 'px';
+  cursorFollower.style.top = followerY + 'px';
+  requestAnimationFrame(animateFollower);
+}
+animateFollower();
+
 document.addEventListener('mouseleave', () => {
   cursor.style.opacity = '0';
   cursorFollower.style.opacity = '0';
@@ -29,23 +34,15 @@ document.addEventListener('mouseenter', () => {
   cursorFollower.style.opacity = '1';
 });
 
-// Grow cursor on hover over interactive elements
-const interactiveElements = document.querySelectorAll('a, button, input, textarea');
-interactiveElements.forEach(el => {
+// Hover effect on interactive elements
+document.querySelectorAll('a, button, input, textarea, .project-card, .skill-card').forEach(el => {
   el.addEventListener('mouseenter', () => {
-    cursor.style.width = '30px';
-    cursor.style.height = '30px';
-    cursor.style.borderWidth = '2px';
-    cursorFollower.style.width = '50px';
-    cursorFollower.style.height = '50px';
+    cursor.classList.add('hover');
+    cursorFollower.classList.add('hover');
   });
-
   el.addEventListener('mouseleave', () => {
-    cursor.style.width = '15px';
-    cursor.style.height = '15px';
-    cursor.style.borderWidth = '2px';
-    cursorFollower.style.width = '30px';
-    cursorFollower.style.height = '30px';
+    cursor.classList.remove('hover');
+    cursorFollower.classList.remove('hover');
   });
 });
 
@@ -389,7 +386,15 @@ async function loadPortfolioData() {
   }
 }
 
-// ==================== INITIALIZATION ====================
+// ==================== SCROLL PROGRESS BAR ====================
+function updateScrollProgress() {
+  const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+  document.documentElement.style.setProperty('--scroll-progress', progress + '%');
+}
+
+window.addEventListener('scroll', updateScrollProgress, { passive: true });
+updateScrollProgress();
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize animations
   initAOS();
@@ -403,9 +408,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Fade out loader
   const loader = document.getElementById('loader');
   setTimeout(() => {
-    loader.style.opacity = '0';
-    loader.style.pointerEvents = 'none';
-  }, 2500);
+    loader.classList.add('hidden');
+  }, 2400);
 
   // Log initialization
   console.log('✅ Portfolio initialized successfully');

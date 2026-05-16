@@ -3,6 +3,7 @@
 class ContactForm {
   constructor() {
     this.form = document.getElementById('contactForm');
+    // Update this URL to your deployed backend (e.g., https://portfolio-api-production.railway.app/api/contact)
     this.apiUrl = 'http://localhost:5000/api/contact';
     this.init();
   }
